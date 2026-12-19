@@ -4,23 +4,31 @@ console.log(
 );
 
 const favoriteNumber = Math.floor(Math.random() * 100) + 1;
-let guessedNumber = Number(window.prompt("Guess a number between 1 and 100:"));
+let message = "Guess a number between 1 and 100:";
+let guessedNumber;
 
-while (!Number.isInteger(guessedNumber)) {
-  guessedNumber = Number(window.prompt("Kindly guess an integer:"))
-}
+while (true) {
+  guessedNumber = Number(window.prompt(message));
 
-if (guessedNumber < favoriteNumber) {
-  console.log("too low");
-} else if (guessedNumber > favoriteNumber) {
-  console.log("too high");
-} else {
-  console.log("Congratulations!!!")
+  while (!Number.isInteger(guessedNumber)) {
+    guessedNumber = Number(window.prompt("Kindly guess an integer:"))
+  }
+
+  if (guessedNumber < favoriteNumber) {
+    console.log("too low");
+    message = "Your guess is too low. Guess again:";
+  } else if (guessedNumber > favoriteNumber) {
+    console.log("too high");
+    message = "Your guess is too high. Guess again:"
+  } else {
+    console.log("Congratulations!!!");
+    break;
+  }
 }
 
 let invalidCount = 0;
 const maxAttempts = 3;
-let promptMessage = `You have ${maxAttempts} chances to tell methe month you were born in.`;
+let promptMessage = `You have ${maxAttempts} chances to tell me the month you were born in.`;
 
 while (true) {
   const birthMonth = window.prompt(promptMessage);
