@@ -18,36 +18,47 @@ if (guessedNumber < favoriteNumber) {
   console.log("Congratulations!!!")
 }
 
-const birthMonth = window.prompt("What is your birth month?")
+let promptMessage = "What is your birth month?";
 
-switch (birthMonth.toLowerCase().trim()) {
-  case "december":
-  case "january":
-  case "february":
-    console.log("Winter");
-    break;
+while (true) {
+  const birthMonth = window.prompt(promptMessage);
 
-  case "march":
-  case "april":
-  case "may":
-    console.log("Spring");
+  if (birthMonth === null || ["q", "quit"].includes(birthMonth.toLowerCase().trim())) {
+    console.log("Goodbye");
     break;
+  }
 
-  case "june":
-  case "july":
-  case "august":
-    console.log("Summer");
-    break;
+  switch (birthMonth?.toLowerCase().trim()) {
+    case "december":
+    case "january":
+    case "february":
+      console.log("You were born in winter.");
+      break;
 
-  case "september":
-  case "october":
-  case "november":
-    console.log("Autumn");
-    break;
+    case "march":
+    case "april":
+    case "may":
+      console.log("You were born in spring.");
+      break;
 
-  default:
-    console.log("Kindly submit your birth month.");
-    break;
+    case "june":
+    case "july":
+    case "august":
+      console.log("You were born in summer.");
+      break;
+
+    case "september":
+    case "october":
+    case "november":
+      console.log("You were born in autumn.");
+      break;
+
+    default:
+      promptmessage = "Kindly submit your birth month (or type 'q' or 'quit' to exit).";
+      continue;
+  }
+
+  break;
 }
 
 let typeId = "01";
