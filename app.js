@@ -18,13 +18,15 @@ if (guessedNumber < favoriteNumber) {
   console.log("Congratulations!!!")
 }
 
-let promptMessage = "What is your birth month?";
+let invalidCount = 0;
+const maxAttempts = 3;
+let promptMessage = `You have ${maxAttempts} chances to tell methe month you were born in.`;
 
 while (true) {
   const birthMonth = window.prompt(promptMessage);
 
   if (birthMonth === null || ["q", "quit"].includes(birthMonth.toLowerCase().trim())) {
-    console.log("Goodbye");
+    console.log("Goodbye.");
     break;
   }
 
@@ -54,7 +56,16 @@ while (true) {
       break;
 
     default:
-      promptmessage = "Kindly submit your birth month (or type 'q' or 'quit' to exit).";
+      invalidCount++;
+      const remaining = maxAttempts - invalidCount;
+
+      if (remaining === 0) {
+        console.log(`You have used all ${maxAttempts} of your chances. Goodbye.`);
+        break;
+      }
+
+      const chanceWord = remaining === 1 ? "chance" : "chances";
+      promptMessage = `Kindly submit your birth month. You have ${remaining} ${chanceWord} left or should you wish to leave kindly type 'q' or 'quit'.`;
       continue;
   }
 
