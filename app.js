@@ -4,6 +4,12 @@ console.log(
 );
 
 const favoriteNumber = Math.floor(Math.random() * 100) + 1;
+let maxGuesses = Number(window.prompt("To begin, please specify how many guesses you would like:"));
+
+while (!Number.isInteger(maxGuesses) || maxGuesses <= 0) {
+  maxGuesses = Number(window.prompt("Kindly enter a positive integer:"));
+}
+let guesses = 0;
 let message = "Guess a number between 1 and 100:";
 let guessedNumber;
 
@@ -14,14 +20,25 @@ while (true) {
     guessedNumber = Number(window.prompt("Kindly guess an integer:"))
   }
 
+  guesses++;
+
   if (guessedNumber < favoriteNumber) {
     console.log("too low");
-    message = "Your guess is too low. Guess again:";
+    message = `Your guess is too low. You have ${maxGuesses - guesses} guesses left:`;
   } else if (guessedNumber > favoriteNumber) {
     console.log("too high");
-    message = "Your guess is too high. Guess again:"
+    message = `Your guess is too high. You have ${maxGuesses - guesses} guesses left:`;
   } else {
     console.log("Congratulations!!!");
+    message = "Congratulations!!!"
+    window.alert(message);
+    break;
+  }
+
+  if (guesses >= maxGuesses) {
+    console.log(`My favorite number was ${favoriteNumber}. The game is now over. Goodbye.`);
+    message = `My favorite number was ${favoriteNumber}. The game is now over. Goodbye.`;
+    window.alert(message);
     break;
   }
 }
