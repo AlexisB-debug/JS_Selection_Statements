@@ -4,7 +4,7 @@ console.log(
 );
 
 const favoriteNumber = Math.floor(Math.random() * 100) + 1;
-const guessedNumber = Number(window.prompt("Guess a number between 1 and 100:"));
+let guessedNumber = Number(window.prompt("Guess a number between 1 and 100:"));
 
 while (!Number.isInteger(guessedNumber)) {
   guessedNumber = Number(window.prompt("Kindly guess an integer:"))
